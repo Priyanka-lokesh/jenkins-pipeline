@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Parallel Tasks') {
+            parallel {
+                stage('Test on Ubuntu') {
+                    agent { label 'slave1'}
+                    steps {
+                        echo 'Running tests on Ubuntu'
+                        sh 'sleep 5'
+                    }
+                }
+                stage('Test on CentOS') {
+                    agent { label 'slave2'}
+                    steps {
+                        echo 'Running tests on CentOS'
+                        sh 'sleep 5'
+                    }
+                }
+                stage('Test on Windows') {
+                    steps {
+                        echo 'Running tests on Windows'
+                        sh 'sleep 5'
+                    }
+                }
+            }
+        }
+    }
+}
